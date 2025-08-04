@@ -1,0 +1,323 @@
+/* YouTube-inspired color scheme */
+:root {
+    --youtube-red: #FF0000;
+    --youtube-dark: #282828;
+    --youtube-blue: #065FD4;
+    --youtube-light-gray: #F9F9F9;
+    --youtube-text: #030303;
+}
+
+/* Typography */
+body {
+    font-family: 'Roboto', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--youtube-text);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', 'Roboto', sans-serif;
+    font-weight: 600;
+}
+
+/* YouTube color classes */
+.text-youtube-red { color: var(--youtube-red) !important; }
+.text-youtube-dark { color: var(--youtube-dark) !important; }
+.text-youtube-blue { color: var(--youtube-blue) !important; }
+
+.bg-youtube-red { background-color: var(--youtube-red) !important; }
+.bg-youtube-dark { background-color: var(--youtube-dark) !important; }
+.bg-youtube-blue { background-color: var(--youtube-blue) !important; }
+
+/* Custom buttons */
+.btn-youtube-red {
+    background-color: var(--youtube-red);
+    border-color: var(--youtube-red);
+    color: white;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-youtube-red:hover {
+    background-color: #cc0000;
+    border-color: #cc0000;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(255, 0, 0, 0.2);
+}
+
+.btn-outline-youtube-blue {
+    border-color: var(--youtube-blue);
+    color: var(--youtube-blue);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-youtube-blue:hover {
+    background-color: var(--youtube-blue);
+    border-color: var(--youtube-blue);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(6, 95, 212, 0.2);
+}
+
+/* Navigation */
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Hero section */
+.hero-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.min-vh-50 {
+    min-height: 50vh;
+}
+
+.hero-visual {
+    position: relative;
+}
+
+.code-preview {
+    position: relative;
+    border: 1px solid #343a40;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.code-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+/* Feature cards */
+.feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+    background: white;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+/* API endpoint cards */
+.api-endpoint-card .card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.api-endpoint-card .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+.api-endpoint-card .card-header {
+    border: none;
+    padding: 1.25rem;
+}
+
+.api-endpoint-card .badge {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.75rem;
+}
+
+/* Code blocks */
+pre {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    max-height: 400px;
+    overflow-y: auto;
+    border: none;
+}
+
+pre code {
+    color: inherit;
+}
+
+/* Form styling */
+.form-control:focus {
+    border-color: var(--youtube-blue);
+    box-shadow: 0 0 0 0.2rem rgba(6, 95, 212, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: var(--youtube-red);
+    border-color: var(--youtube-red);
+}
+
+/* Tables */
+.table th {
+    border-top: none;
+    font-weight: 600;
+    color: var(--youtube-dark);
+    background-color: var(--youtube-light-gray);
+}
+
+.table td code {
+    background-color: #f8f9fa;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    color: var(--youtube-red);
+    font-size: 0.875rem;
+}
+
+/* Response output */
+#responseOutput {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.875rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background-color: #1a1a1a !important;
+    color: #f8f9fa !important;
+    border: 1px solid #343a40;
+}
+
+/* Loading spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid #495057;
+}
+
+footer a:hover {
+    color: var(--youtube-red) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 60px 0;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+    
+    .btn-lg {
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+    }
+    
+    .feature-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    pre {
+        font-size: 0.75rem;
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for code blocks */
+pre::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+pre::-webkit-scrollbar-track {
+    background: #2a2a2a;
+}
+
+pre::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+
+pre::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+/* Animation for cards */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.api-endpoint-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.feature-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Success and error states */
+.alert-success {
+    border-color: #28a745;
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.alert-danger {
+    border-color: var(--youtube-red);
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Badge styling */
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.025em;
+}
+
+/* Improved focus states */
+.btn:focus,
+.form-control:focus,
+.form-check-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(6, 95, 212, 0.2);
+}
+
+/* Loading state */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Copy button for code blocks */
+.code-copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.code-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}

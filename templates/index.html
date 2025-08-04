@@ -1,0 +1,309 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-50">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold text-youtube-dark mb-4">
+                    YouTube Transcript API
+                </h1>
+                <p class="lead text-muted mb-4">
+                    Extract transcripts and subtitles from YouTube videos with our powerful REST API. 
+                    Support for multiple languages, automatic translations, and detailed metadata.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="#try-it" class="btn btn-youtube-red btn-lg">
+                        <i data-feather="play" class="me-2"></i>
+                        Try It Now
+                    </a>
+                    <a href="#documentation" class="btn btn-outline-youtube-blue btn-lg">
+                        <i data-feather="book" class="me-2"></i>
+                        View Docs
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-visual p-4">
+                    <div class="code-preview bg-dark text-light p-4 rounded">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="code-dot bg-danger me-2"></div>
+                            <div class="code-dot bg-warning me-2"></div>
+                            <div class="code-dot bg-success me-2"></div>
+                            <span class="ms-3 text-muted">GET /api/transcript</span>
+                        </div>
+                        <pre class="mb-0"><code>{
+  "status": "success",
+  "video_id": "dQw4w9WgXcQ",
+  "transcript": [
+    {
+      "text": "Never gonna give you up",
+      "start": 0.0,
+      "duration": 2.5
+    }
+  ]
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center mb-5">
+                <h2 class="fw-bold text-youtube-dark">Key Features</h2>
+                <p class="text-muted">Everything you need to work with YouTube transcripts</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4">
+                    <div class="feature-icon bg-youtube-red text-white rounded-circle mx-auto mb-3">
+                        <i data-feather="globe"></i>
+                    </div>
+                    <h5 class="fw-bold">Multi-Language Support</h5>
+                    <p class="text-muted">Access transcripts in multiple languages with automatic fallback options</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4">
+                    <div class="feature-icon bg-youtube-blue text-white rounded-circle mx-auto mb-3">
+                        <i data-feather="clock"></i>
+                    </div>
+                    <h5 class="fw-bold">Timestamped Data</h5>
+                    <p class="text-muted">Get precise timestamps and duration for each transcript segment</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4">
+                    <div class="feature-icon bg-success text-white rounded-circle mx-auto mb-3">
+                        <i data-feather="shield"></i>
+                    </div>
+                    <h5 class="fw-bold">Error Handling</h5>
+                    <p class="text-muted">Comprehensive error handling with detailed error messages and status codes</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- API Documentation Section -->
+<section id="documentation" class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h2 class="fw-bold text-youtube-dark mb-4">API Documentation</h2>
+                
+                <!-- Get Transcript Endpoint -->
+                <div class="api-endpoint-card mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-youtube-red text-white">
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-white text-youtube-red me-3 fw-bold">GET/POST</span>
+                                <h5 class="mb-0">/api/transcript</h5>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-3">Extract transcript from a YouTube video</p>
+                            
+                            <h6 class="fw-bold">Parameters</h6>
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Parameter</th>
+                                            <th>Type</th>
+                                            <th>Required</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>video_id</code> or <code>url</code></td>
+                                            <td>string</td>
+                                            <td>Yes</td>
+                                            <td>YouTube video ID or full URL</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>languages</code></td>
+                                            <td>string</td>
+                                            <td>No</td>
+                                            <td>Comma-separated language codes (default: en)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>preserve_formatting</code></td>
+                                            <td>boolean</td>
+                                            <td>No</td>
+                                            <td>Preserve HTML formatting (default: false)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <h6 class="fw-bold mt-3">Example Response</h6>
+                            <pre class="bg-light p-3 rounded"><code>{
+  "status": "success",
+  "video_id": "dQw4w9WgXcQ",
+  "transcript": [
+    {
+      "text": "Never gonna give you up",
+      "start": 0.0,
+      "duration": 2.5
+    }
+  ],
+  "metadata": {
+    "total_entries": 42,
+    "total_duration": 212.45,
+    "language": "English",
+    "language_code": "en",
+    "is_generated": false
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- List Transcripts Endpoint -->
+                <div class="api-endpoint-card mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-youtube-blue text-white">
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-white text-youtube-blue me-3 fw-bold">GET</span>
+                                <h5 class="mb-0">/api/transcript/list/{video_id}</h5>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-3">List all available transcripts for a video</p>
+                            
+                            <h6 class="fw-bold">Path Parameters</h6>
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Parameter</th>
+                                            <th>Type</th>
+                                            <th>Required</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>video_id</code></td>
+                                            <td>string</td>
+                                            <td>Yes</td>
+                                            <td>YouTube video ID</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <h6 class="fw-bold mt-3">Example Response</h6>
+                            <pre class="bg-light p-3 rounded"><code>{
+  "status": "success",
+  "video_id": "dQw4w9WgXcQ",
+  "available_transcripts": [
+    {
+      "language": "English",
+      "language_code": "en",
+      "is_generated": false,
+      "is_translatable": true
+    }
+  ],
+  "total_count": 1
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Try It Section -->
+<section id="try-it" class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h2 class="fw-bold text-youtube-dark mb-4">Try the API</h2>
+                
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-youtube-dark text-white">
+                                <h5 class="mb-0">
+                                    <i data-feather="settings" class="me-2"></i>
+                                    API Tester
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="apiForm">
+                                    <div class="mb-3">
+                                        <label for="videoInput" class="form-label fw-bold">Video URL or ID</label>
+                                        <input type="text" class="form-control" id="videoInput" 
+                                               placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ or dQw4w9WgXcQ">
+                                        <div class="form-text">Enter a YouTube video URL or video ID</div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="languagesInput" class="form-label fw-bold">Languages</label>
+                                        <input type="text" class="form-control" id="languagesInput" 
+                                               value="en" placeholder="en,es,fr">
+                                        <div class="form-text">Comma-separated language codes (e.g., en,es,fr)</div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="preserveFormatting">
+                                            <label class="form-check-label fw-bold" for="preserveFormatting">
+                                                Preserve HTML formatting
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-youtube-red">
+                                            <i data-feather="download" class="me-2"></i>
+                                            Get Transcript
+                                        </button>
+                                        <button type="button" class="btn btn-outline-youtube-blue" id="listTranscriptsBtn">
+                                            <i data-feather="list" class="me-2"></i>
+                                            List Available Transcripts
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-youtube-dark text-white">
+                                <h5 class="mb-0">
+                                    <i data-feather="terminal" class="me-2"></i>
+                                    Response
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="loadingSpinner" class="text-center d-none">
+                                    <div class="spinner-border text-youtube-red" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-2 text-muted">Fetching transcript...</p>
+                                </div>
+                                <pre id="responseOutput" class="bg-dark text-light p-3 rounded" style="height: 400px; overflow-y: auto;">
+Click "Get Transcript" or "List Available Transcripts" to see the API response here...
+                                </pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

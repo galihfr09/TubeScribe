@@ -1,0 +1,183 @@
+import logging
+from youtube_transcript_api import YouTubeTranscriptApi
+from youtube_transcript_api._errors import (
+    TranscriptsDisabled, 
+    NoTranscriptFound, 
+    VideoUnavailable,
+    RequestBlocked,
+    IpBlocked
+)
+
+class TranscriptService:
+    """Service class for handling YouTube transcript operations"""
+    
+    def __init__(self):
+        self.api = YouTubeTranscriptApi()
+        self.logger = logging.getLogger(__name__)
+    
+    def get_transcript(self, video_id, languages=['en'], preserve_formatting=False):
+        """
+        Get transcript for a YouTube video
+        
+        Args:
+            video_id (str): YouTube video ID
+            languages (list): List of language codes in order of preference
+            preserve_formatting (bool): Whether to preserve HTML formatting
+            
+        Returns:
+            dict: Transcript data with metadata
+        """
+        try:
+            self.logger.info(f"Fetching transcript for video: {video_id}")
+            
+            # Fetch transcript
+            fetched_transcript = self.api.fetch(
+                video_id=video_id,
+                languages=languages,
+                preserve_formatting=preserve_formatting
+            )
+            
+            # Convert to raw data format
+            transcript = fetched_transcript.to_raw_data()
+            
+            # Calculate total duration
+            total_duration = 0
+            if transcript:
+                last_entry = transcript[-1]
+                total_duration = last_entry.get('start', 0) + last_entry.get('duration', 0)
+            
+            # Build response with metadata from FetchedTranscript object
+            response = {
+                'status': 'success',
+                'video_id': video_id,
+                'transcript': transcript,
+                'metadata': {
+                    'total_entries': len(transcript),
+                    'total_duration': round(total_duration, 2),
+                    'languages_requested': languages,
+                    'preserve_formatting': preserve_formatting,
+                    'language': fetched_transcript.language,
+                    'language_code': fetched_transcript.language_code,
+                    'is_generated': fetched_transcript.is_generated
+                }
+            }
+            
+            return response
+            
+        except TranscriptsDisabled:
+            return {
+                'status': 'error',
+                'error': 'Transcripts are disabled for this video',
+                'error_type': 'transcripts_disabled',
+                'video_id': video_id
+            }
+            
+        except NoTranscriptFound:
+            return {
+                'status': 'error',
+                'error': f'No transcript found for the requested languages: {", ".join(languages)}',
+                'error_type': 'no_transcript_found',
+                'video_id': video_id,
+                'languages_requested': languages
+            }
+            
+        except VideoUnavailable:
+            return {
+                'status': 'error',
+                'error': 'Video is unavailable or private',
+                'error_type': 'video_unavailable',
+                'video_id': video_id
+            }
+            
+        except RequestBlocked:
+            return {
+                'status': 'error',
+                'error': 'Request blocked by YouTube. This may be due to rate limiting or IP restrictions.',
+                'error_type': 'request_blocked',
+                'video_id': video_id
+            }
+            
+        except IpBlocked:
+            return {
+                'status': 'error',
+                'error': 'IP address blocked by YouTube. Please try again later or use a proxy.',
+                'error_type': 'ip_blocked',
+                'video_id': video_id
+            }
+            
+        except Exception as e:
+            self.logger.error(f"Unexpected error fetching transcript: {str(e)}")
+            return {
+                'status': 'error',
+                'error': f'Failed to fetch transcript: {str(e)}',
+                'error_type': 'unknown_error',
+                'video_id': video_id
+            }
+    
+    def list_transcripts(self, video_id):
+        """
+        List available transcripts for a video
+        
+        Args:
+            video_id (str): YouTube video ID
+            
+        Returns:
+            dict: Available transcript information
+        """
+        try:
+            self.logger.info(f"Listing transcripts for video: {video_id}")
+            
+            transcript_list = self.api.list(video_id)
+            
+            transcripts = []
+            for transcript in transcript_list:
+                transcript_info = {
+                    'language': transcript.language,
+                    'language_code': transcript.language_code,
+                    'is_generated': transcript.is_generated,
+                    'is_translatable': transcript.is_translatable
+                }
+                
+                # Add translation languages if available
+                if transcript.is_translatable:
+                    transcript_info['translation_languages'] = [
+                        {
+                            'language': lang['language'],
+                            'language_code': lang['language_code']
+                        }
+                        for lang in transcript.translation_languages
+                    ]
+                
+                transcripts.append(transcript_info)
+            
+            return {
+                'status': 'success',
+                'video_id': video_id,
+                'available_transcripts': transcripts,
+                'total_count': len(transcripts)
+            }
+            
+        except TranscriptsDisabled:
+            return {
+                'status': 'error',
+                'error': 'Transcripts are disabled for this video',
+                'error_type': 'transcripts_disabled',
+                'video_id': video_id
+            }
+            
+        except VideoUnavailable:
+            return {
+                'status': 'error',
+                'error': 'Video is unavailable or private',
+                'error_type': 'video_unavailable',
+                'video_id': video_id
+            }
+            
+        except Exception as e:
+            self.logger.error(f"Error listing transcripts: {str(e)}")
+            return {
+                'status': 'error',
+                'error': f'Failed to list transcripts: {str(e)}',
+                'error_type': 'unknown_error',
+                'video_id': video_id
+            }
