@@ -14,7 +14,11 @@ Preferred communication style: Simple, everyday language.
 - **Framework**: Flask web framework serving as the primary application server
 - **Service Layer**: Modular `TranscriptService` class that encapsulates YouTube transcript operations and error handling
 - **API Design**: RESTful endpoints supporting both GET and POST methods for flexibility in client integration
-- **Error Handling**: Comprehensive exception handling for YouTube API-specific errors (TranscriptsDisabled, NoTranscriptFound, VideoUnavailable, TooManyRequests)
+- **API Endpoints**: 
+  - `/api/transcript` - Get structured transcript with timestamps
+  - `/api/transcript/full` - Get complete transcript as plain text with optional timestamps
+  - `/api/transcript/list/{video_id}` - List available transcripts for a video
+- **Error Handling**: Comprehensive exception handling for YouTube API-specific errors (TranscriptsDisabled, NoTranscriptFound, VideoUnavailable, RequestBlocked, IpBlocked)
 
 ### Frontend Architecture
 - **Template Engine**: Jinja2 templating with a base template system for consistent UI structure

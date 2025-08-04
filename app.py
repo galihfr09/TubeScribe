@@ -79,6 +79,79 @@ def get_transcript():
             'status': 'error'
         }), 500
 
+@app.route('/api/transcript/full', methods=['GET', 'POST'])
+def get_full_transcript():
+    """
+    Get full transcript as plain text
+    
+    Query Parameters (GET) or JSON Body (POST):
+    - video_id or url: YouTube video ID or full URL
+    - languages: Optional comma-separated list of language codes (default: en)
+    - separator: Optional separator between transcript segments (default: space)
+    - include_timestamps: Optional boolean to include timestamps (default: false)
+    
+    Returns:
+    Plain text transcript or JSON with error
+    """
+    try:
+        # Handle both GET and POST requests
+        if request.method == 'POST':
+            data = request.get_json() or {}
+        else:
+            data = request.args.to_dict()
+        
+        # Extract video identifier
+        video_input = data.get('video_id') or data.get('url')
+        if not video_input:
+            return jsonify({
+                'error': 'Missing required parameter: video_id or url',
+                'status': 'error'
+            }), 400
+        
+        # Extract video ID from URL if needed
+        video_id = extract_video_id(video_input)
+        if not video_id:
+            return jsonify({
+                'error': 'Invalid YouTube URL or video ID',
+                'status': 'error'
+            }), 400
+        
+        # Parse parameters
+        languages = data.get('languages', 'en')
+        if isinstance(languages, str):
+            languages = [lang.strip() for lang in languages.split(',')]
+        
+        separator = data.get('separator', ' ')
+        include_timestamps_raw = data.get('include_timestamps', 'false')
+        if isinstance(include_timestamps_raw, bool):
+            include_timestamps = include_timestamps_raw
+        else:
+            include_timestamps = str(include_timestamps_raw).lower() == 'true'
+        
+        # Get transcript
+        result = transcript_service.get_full_transcript(
+            video_id=video_id,
+            languages=languages,
+            separator=separator,
+            include_timestamps=include_timestamps
+        )
+        
+        if result.get('status') == 'error':
+            return jsonify(result), 400
+        
+        # Return as plain text or JSON based on request
+        if request.headers.get('Accept') == 'text/plain':
+            return result['full_transcript'], 200, {'Content-Type': 'text/plain; charset=utf-8'}
+        else:
+            return jsonify(result)
+        
+    except Exception as e:
+        app.logger.error(f"Error processing full transcript request: {str(e)}")
+        return jsonify({
+            'error': f'Internal server error: {str(e)}',
+            'status': 'error'
+        }), 500
+
 @app.route('/api/transcript/list/<video_id>')
 def list_transcripts(video_id):
     """

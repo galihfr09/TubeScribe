@@ -142,8 +142,8 @@ class TranscriptService:
                 if transcript.is_translatable:
                     transcript_info['translation_languages'] = [
                         {
-                            'language': lang['language'],
-                            'language_code': lang['language_code']
+                            'language': lang.language,
+                            'language_code': lang.language_code
                         }
                         for lang in transcript.translation_languages
                     ]
@@ -181,3 +181,88 @@ class TranscriptService:
                 'error_type': 'unknown_error',
                 'video_id': video_id
             }
+    
+    def get_full_transcript(self, video_id, languages=['en'], separator=' ', include_timestamps=False):
+        """
+        Get the full transcript as a single text string
+        
+        Args:
+            video_id (str): YouTube video ID
+            languages (list): List of language codes in order of preference
+            separator (str): Separator between transcript segments
+            include_timestamps (bool): Whether to include timestamps in the output
+            
+        Returns:
+            dict: Full transcript text with metadata
+        """
+        try:
+            self.logger.info(f"Fetching full transcript for video: {video_id}")
+            
+            # Fetch transcript using existing method
+            transcript_result = self.get_transcript(
+                video_id=video_id,
+                languages=languages,
+                preserve_formatting=False
+            )
+            
+            # Check if there was an error
+            if transcript_result.get('status') == 'error':
+                return transcript_result
+            
+            # Extract transcript data
+            transcript = transcript_result['transcript']
+            
+            # Build full transcript text
+            if include_timestamps:
+                transcript_parts = []
+                for entry in transcript:
+                    timestamp = self._format_timestamp(entry['start'])
+                    text = entry['text'].strip()
+                    if text:  # Skip empty text entries
+                        transcript_parts.append(f"[{timestamp}] {text}")
+                full_transcript = separator.join(transcript_parts)
+            else:
+                # Just concatenate the text
+                transcript_parts = [entry['text'].strip() for entry in transcript if entry['text'].strip()]
+                full_transcript = separator.join(transcript_parts)
+            
+            # Build response
+            response = {
+                'status': 'success',
+                'video_id': video_id,
+                'full_transcript': full_transcript,
+                'metadata': transcript_result['metadata'].copy()
+            }
+            
+            # Add full transcript specific metadata
+            response['metadata'].update({
+                'character_count': len(full_transcript),
+                'word_count': len(full_transcript.split()) if full_transcript else 0,
+                'separator': separator,
+                'include_timestamps': include_timestamps
+            })
+            
+            return response
+            
+        except Exception as e:
+            self.logger.error(f"Error getting full transcript: {str(e)}")
+            return {
+                'status': 'error',
+                'error': f'Failed to get full transcript: {str(e)}',
+                'error_type': 'unknown_error',
+                'video_id': video_id
+            }
+    
+    def _format_timestamp(self, seconds):
+        """
+        Format seconds to MM:SS format
+        
+        Args:
+            seconds (float): Time in seconds
+            
+        Returns:
+            str: Formatted timestamp
+        """
+        minutes = int(seconds // 60)
+        seconds = int(seconds % 60)
+        return f"{minutes:02d}:{seconds:02d}"

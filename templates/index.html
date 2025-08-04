@@ -168,6 +168,75 @@
                     </div>
                 </div>
                 
+                <!-- Full Transcript Endpoint -->
+                <div class="api-endpoint-card mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-success text-white">
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-white text-success me-3 fw-bold">GET/POST</span>
+                                <h5 class="mb-0">/api/transcript/full</h5>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-3">Get the complete transcript as plain text</p>
+                            
+                            <h6 class="fw-bold">Parameters</h6>
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Parameter</th>
+                                            <th>Type</th>
+                                            <th>Required</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>video_id</code> or <code>url</code></td>
+                                            <td>string</td>
+                                            <td>Yes</td>
+                                            <td>YouTube video ID or full URL</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>languages</code></td>
+                                            <td>string</td>
+                                            <td>No</td>
+                                            <td>Comma-separated language codes (default: en)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>separator</code></td>
+                                            <td>string</td>
+                                            <td>No</td>
+                                            <td>Separator between segments (default: space)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>include_timestamps</code></td>
+                                            <td>boolean</td>
+                                            <td>No</td>
+                                            <td>Include timestamps in output (default: false)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <h6 class="fw-bold mt-3">Example Response</h6>
+                            <pre class="bg-light p-3 rounded"><code>{
+  "status": "success",
+  "video_id": "dQw4w9WgXcQ",
+  "full_transcript": "Never gonna give you up Never gonna let you down...",
+  "metadata": {
+    "character_count": 1247,
+    "word_count": 234,
+    "total_duration": 212.45,
+    "language": "English",
+    "include_timestamps": false
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
                 <!-- List Transcripts Endpoint -->
                 <div class="api-endpoint-card mb-4">
                     <div class="card border-0 shadow-sm">
@@ -265,10 +334,30 @@
                                         </div>
                                     </div>
                                     
+                                    <div class="mb-3">
+                                        <label for="separatorInput" class="form-label fw-bold">Separator (for full transcript)</label>
+                                        <input type="text" class="form-control" id="separatorInput" 
+                                               value=" " placeholder="Space, newline, etc.">
+                                        <div class="form-text">Text separator between transcript segments</div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="includeTimestamps">
+                                            <label class="form-check-label fw-bold" for="includeTimestamps">
+                                                Include timestamps (for full transcript)
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
                                     <div class="d-grid gap-2">
                                         <button type="submit" class="btn btn-youtube-red">
                                             <i data-feather="download" class="me-2"></i>
                                             Get Transcript
+                                        </button>
+                                        <button type="button" class="btn btn-success" id="getFullTranscriptBtn">
+                                            <i data-feather="file-text" class="me-2"></i>
+                                            Get Full Transcript
                                         </button>
                                         <button type="button" class="btn btn-outline-youtube-blue" id="listTranscriptsBtn">
                                             <i data-feather="list" class="me-2"></i>

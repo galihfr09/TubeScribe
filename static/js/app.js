@@ -9,9 +9,12 @@ function initializeApp() {
     // Get DOM elements
     const apiForm = document.getElementById('apiForm');
     const listTranscriptsBtn = document.getElementById('listTranscriptsBtn');
+    const getFullTranscriptBtn = document.getElementById('getFullTranscriptBtn');
     const videoInput = document.getElementById('videoInput');
     const languagesInput = document.getElementById('languagesInput');
     const preserveFormatting = document.getElementById('preserveFormatting');
+    const separatorInput = document.getElementById('separatorInput');
+    const includeTimestamps = document.getElementById('includeTimestamps');
     const responseOutput = document.getElementById('responseOutput');
     const loadingSpinner = document.getElementById('loadingSpinner');
 
@@ -22,6 +25,10 @@ function initializeApp() {
     
     if (listTranscriptsBtn) {
         listTranscriptsBtn.addEventListener('click', handleListTranscripts);
+    }
+    
+    if (getFullTranscriptBtn) {
+        getFullTranscriptBtn.addEventListener('click', handleGetFullTranscript);
     }
 
     // Add sample data button functionality
@@ -49,6 +56,44 @@ function handleGetTranscript(event) {
     showLoading();
     
     fetch('/api/transcript', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoading();
+        displayResponse(data);
+    })
+    .catch(error => {
+        hideLoading();
+        showError('Network error: ' + error.message);
+    });
+}
+
+function handleGetFullTranscript() {
+    const videoInput = document.getElementById('videoInput').value.trim();
+    const languagesInput = document.getElementById('languagesInput').value.trim();
+    const separatorInput = document.getElementById('separatorInput').value;
+    const includeTimestamps = document.getElementById('includeTimestamps').checked;
+
+    if (!videoInput) {
+        showError('Please enter a YouTube video URL or ID');
+        return;
+    }
+
+    const requestData = {
+        url: videoInput,
+        languages: languagesInput || 'en',
+        separator: separatorInput || ' ',
+        include_timestamps: includeTimestamps.toString()
+    };
+
+    showLoading();
+    
+    fetch('/api/transcript/full', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
