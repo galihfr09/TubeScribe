@@ -216,6 +216,12 @@
                                             <td>No</td>
                                             <td>Include timestamps in output (default: false)</td>
                                         </tr>
+                                        <tr>
+                                            <td><code>escape_special_chars</code></td>
+                                            <td>boolean</td>
+                                            <td>No</td>
+                                            <td>Escape special characters like \n, \r, \t (default: false)</td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -346,6 +352,12 @@
                                             <input class="form-check-input" type="checkbox" id="includeTimestamps">
                                             <label class="form-check-label fw-bold" for="includeTimestamps">
                                                 Include timestamps (for full transcript)
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="escapeSpecialChars">
+                                            <label class="form-check-label fw-bold" for="escapeSpecialChars">
+                                                Escape special characters (\n, \r, \t, etc.)
                                             </label>
                                         </div>
                                     </div>

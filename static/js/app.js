@@ -15,6 +15,7 @@ function initializeApp() {
     const preserveFormatting = document.getElementById('preserveFormatting');
     const separatorInput = document.getElementById('separatorInput');
     const includeTimestamps = document.getElementById('includeTimestamps');
+    const escapeSpecialChars = document.getElementById('escapeSpecialChars');
     const responseOutput = document.getElementById('responseOutput');
     const loadingSpinner = document.getElementById('loadingSpinner');
 
@@ -84,6 +85,7 @@ function handleGetFullTranscript() {
     const languagesInput = document.getElementById('languagesInput').value.trim();
     const separatorInput = document.getElementById('separatorInput').value;
     const includeTimestamps = document.getElementById('includeTimestamps').checked;
+    const escapeSpecialChars = document.getElementById('escapeSpecialChars').checked;
 
     if (!videoInput) {
         showError('Please enter a YouTube video URL or ID');
@@ -94,7 +96,8 @@ function handleGetFullTranscript() {
         url: videoInput,
         languages: languagesInput || 'en',
         separator: separatorInput || ' ',
-        include_timestamps: includeTimestamps.toString()
+        include_timestamps: includeTimestamps.toString(),
+        escape_special_chars: escapeSpecialChars.toString()
     };
 
     showLoading();

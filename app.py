@@ -89,6 +89,7 @@ def get_full_transcript():
     - languages: Optional comma-separated list of language codes (default: en)
     - separator: Optional separator between transcript segments (default: space)
     - include_timestamps: Optional boolean to include timestamps (default: false)
+    - escape_special_chars: Optional boolean to escape special characters (default: false)
     
     Returns:
     Plain text transcript or JSON with error
@@ -127,13 +128,20 @@ def get_full_transcript():
             include_timestamps = include_timestamps_raw
         else:
             include_timestamps = str(include_timestamps_raw).lower() == 'true'
+            
+        escape_special_chars_raw = data.get('escape_special_chars', 'false')
+        if isinstance(escape_special_chars_raw, bool):
+            escape_special_chars = escape_special_chars_raw
+        else:
+            escape_special_chars = str(escape_special_chars_raw).lower() == 'true'
         
         # Get transcript
         result = transcript_service.get_full_transcript(
             video_id=video_id,
             languages=languages,
             separator=separator,
-            include_timestamps=include_timestamps
+            include_timestamps=include_timestamps,
+            escape_special_chars=escape_special_chars
         )
         
         if result.get('status') == 'error':

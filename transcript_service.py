@@ -182,7 +182,7 @@ class TranscriptService:
                 'video_id': video_id
             }
     
-    def get_full_transcript(self, video_id, languages=['en'], separator=' ', include_timestamps=False):
+    def get_full_transcript(self, video_id, languages=['en'], separator=' ', include_timestamps=False, escape_special_chars=False):
         """
         Get the full transcript as a single text string
         
@@ -191,6 +191,7 @@ class TranscriptService:
             languages (list): List of language codes in order of preference
             separator (str): Separator between transcript segments
             include_timestamps (bool): Whether to include timestamps in the output
+            escape_special_chars (bool): Whether to escape special characters like \n, \r, \t
             
         Returns:
             dict: Full transcript text with metadata
@@ -219,11 +220,19 @@ class TranscriptService:
                     timestamp = self._format_timestamp(entry['start'])
                     text = entry['text'].strip()
                     if text:  # Skip empty text entries
+                        if escape_special_chars:
+                            text = self._escape_special_characters(text)
                         transcript_parts.append(f"[{timestamp}] {text}")
                 full_transcript = separator.join(transcript_parts)
             else:
                 # Just concatenate the text
-                transcript_parts = [entry['text'].strip() for entry in transcript if entry['text'].strip()]
+                transcript_parts = []
+                for entry in transcript:
+                    text = entry['text'].strip()
+                    if text:  # Skip empty text entries
+                        if escape_special_chars:
+                            text = self._escape_special_characters(text)
+                        transcript_parts.append(text)
                 full_transcript = separator.join(transcript_parts)
             
             # Build response
@@ -239,7 +248,8 @@ class TranscriptService:
                 'character_count': len(full_transcript),
                 'word_count': len(full_transcript.split()) if full_transcript else 0,
                 'separator': separator,
-                'include_timestamps': include_timestamps
+                'include_timestamps': include_timestamps,
+                'escape_special_chars': escape_special_chars
             })
             
             return response
@@ -266,3 +276,33 @@ class TranscriptService:
         minutes = int(seconds // 60)
         seconds = int(seconds % 60)
         return f"{minutes:02d}:{seconds:02d}"
+    
+    def _escape_special_characters(self, text):
+        """
+        Escape special characters in text
+        
+        Args:
+            text (str): Original text
+            
+        Returns:
+            str: Text with escaped special characters
+        """
+        # Dictionary of escape sequences
+        escape_map = {
+            '\n': '\\n',
+            '\r': '\\r',
+            '\t': '\\t',
+            '\b': '\\b',
+            '\f': '\\f',
+            '\v': '\\v',
+            '\0': '\\0',
+            '\\': '\\\\',
+            '"': '\\"',
+            "'": "\\'"
+        }
+        
+        # Apply escaping
+        for original, escaped in escape_map.items():
+            text = text.replace(original, escaped)
+            
+        return text
