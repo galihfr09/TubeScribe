@@ -33,6 +33,9 @@ function initializeApp() {
 
     // Add sample data button functionality
     addSampleDataButtons();
+    
+    // Initialize tab switching
+    initializeTabSwitching();
 }
 
 function handleGetTranscript(event) {
@@ -54,6 +57,9 @@ function handleGetTranscript(event) {
     };
 
     showLoading();
+    
+    // Generate cURL command
+    generateAndDisplayCurl('/api/transcript', 'POST', requestData);
     
     fetch('/api/transcript', {
         method: 'POST',
@@ -93,6 +99,9 @@ function handleGetFullTranscript() {
 
     showLoading();
     
+    // Generate cURL command
+    generateAndDisplayCurl('/api/transcript/full', 'POST', requestData);
+    
     fetch('/api/transcript/full', {
         method: 'POST',
         headers: {
@@ -127,6 +136,9 @@ function handleListTranscripts() {
     }
 
     showLoading();
+
+    // Generate cURL command
+    generateAndDisplayCurl(`/api/transcript/list/${videoId}`, 'GET');
 
     fetch(`/api/transcript/list/${videoId}`)
     .then(response => response.json())
@@ -197,6 +209,55 @@ function displayResponse(data) {
             responseOutput.classList.add('text-danger');
             responseOutput.classList.remove('text-success');
         }
+    }
+}
+
+function generateAndDisplayCurl(endpoint, method, data = null) {
+    const baseUrl = window.location.origin;
+    let curlCommand = `curl -X ${method} "${baseUrl}${endpoint}"`;
+    
+    if (method === 'POST' && data) {
+        curlCommand += ` \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(data)}'`;
+    }
+    
+    const curlOutput = document.getElementById('curlOutput');
+    if (curlOutput) {
+        curlOutput.textContent = curlCommand;
+    }
+    
+    // Store for copying
+    window.currentCurlCommand = curlCommand;
+}
+
+function initializeTabSwitching() {
+    const responseTab = document.getElementById('responseTab');
+    const curlTab = document.getElementById('curlTab');
+    const responseContent = document.getElementById('responseContent');
+    const curlContent = document.getElementById('curlContent');
+    const copyCurlBtn = document.getElementById('copyCurlBtn');
+    
+    if (responseTab && curlTab && responseContent && curlContent) {
+        responseTab.addEventListener('change', function() {
+            if (this.checked) {
+                responseContent.classList.remove('d-none');
+                curlContent.classList.add('d-none');
+            }
+        });
+        
+        curlTab.addEventListener('change', function() {
+            if (this.checked) {
+                responseContent.classList.add('d-none');
+                curlContent.classList.remove('d-none');
+            }
+        });
+    }
+    
+    if (copyCurlBtn) {
+        copyCurlBtn.addEventListener('click', function() {
+            if (window.currentCurlCommand) {
+                copyToClipboard(window.currentCurlCommand);
+            }
+        });
     }
 }
 

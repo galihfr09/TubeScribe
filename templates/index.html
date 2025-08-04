@@ -372,10 +372,19 @@
                     <div class="col-lg-6">
                         <div class="card border-0 shadow-sm">
                             <div class="card-header bg-youtube-dark text-white">
-                                <h5 class="mb-0">
-                                    <i data-feather="terminal" class="me-2"></i>
-                                    Response
-                                </h5>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">
+                                        <i data-feather="terminal" class="me-2"></i>
+                                        Response
+                                    </h5>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <input type="radio" class="btn-check" name="outputFormat" id="responseTab" autocomplete="off" checked>
+                                        <label class="btn btn-outline-light" for="responseTab">Response</label>
+                                        
+                                        <input type="radio" class="btn-check" name="outputFormat" id="curlTab" autocomplete="off">
+                                        <label class="btn btn-outline-light" for="curlTab">cURL</label>
+                                    </div>
+                                </div>
                             </div>
                             <div class="card-body">
                                 <div id="loadingSpinner" class="text-center d-none">
@@ -384,9 +393,25 @@
                                     </div>
                                     <p class="mt-2 text-muted">Fetching transcript...</p>
                                 </div>
-                                <pre id="responseOutput" class="bg-dark text-light p-3 rounded" style="height: 400px; overflow-y: auto;">
+                                
+                                <div id="responseContent">
+                                    <pre id="responseOutput" class="bg-dark text-light p-3 rounded" style="height: 400px; overflow-y: auto;">
 Click "Get Transcript" or "List Available Transcripts" to see the API response here...
-                                </pre>
+                                    </pre>
+                                </div>
+                                
+                                <div id="curlContent" class="d-none">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <small class="text-muted">Copy and paste this cURL command:</small>
+                                        <button class="btn btn-sm btn-outline-secondary" id="copyCurlBtn">
+                                            <i data-feather="copy" width="14" height="14"></i>
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <pre id="curlOutput" class="bg-dark text-light p-3 rounded" style="height: 400px; overflow-y: auto;">
+Make a request to see the cURL command here...
+                                    </pre>
+                                </div>
                             </div>
                         </div>
                     </div>
