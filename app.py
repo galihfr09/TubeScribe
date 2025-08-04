@@ -89,7 +89,7 @@ def get_full_transcript():
     - languages: Optional comma-separated list of language codes (default: en)
     - separator: Optional separator between transcript segments (default: space)
     - include_timestamps: Optional boolean to include timestamps (default: false)
-    - escape_special_chars: Optional boolean to escape special characters (default: false)
+    - escape_special_chars: Optional boolean to remove special characters (default: false)
     
     Returns:
     Plain text transcript or JSON with error

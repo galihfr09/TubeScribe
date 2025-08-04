@@ -191,7 +191,7 @@ class TranscriptService:
             languages (list): List of language codes in order of preference
             separator (str): Separator between transcript segments
             include_timestamps (bool): Whether to include timestamps in the output
-            escape_special_chars (bool): Whether to escape special characters like \n, \r, \t
+            escape_special_chars (bool): Whether to remove special characters like \n, \r, \t and replace with spaces
             
         Returns:
             dict: Full transcript text with metadata
@@ -279,30 +279,23 @@ class TranscriptService:
     
     def _escape_special_characters(self, text):
         """
-        Escape special characters in text
+        Remove special characters and replace them with spaces
         
         Args:
             text (str): Original text
             
         Returns:
-            str: Text with escaped special characters
+            str: Text with special characters replaced by spaces
         """
-        # Dictionary of escape sequences
-        escape_map = {
-            '\n': '\\n',
-            '\r': '\\r',
-            '\t': '\\t',
-            '\b': '\\b',
-            '\f': '\\f',
-            '\v': '\\v',
-            '\0': '\\0',
-            '\\': '\\\\',
-            '"': '\\"',
-            "'": "\\'"
-        }
+        # List of special characters to replace with spaces
+        special_chars = ['\n', '\r', '\t', '\b', '\f', '\v', '\0']
         
-        # Apply escaping
-        for original, escaped in escape_map.items():
-            text = text.replace(original, escaped)
+        # Replace each special character with a space
+        for char in special_chars:
+            text = text.replace(char, ' ')
+        
+        # Clean up multiple consecutive spaces
+        import re
+        text = re.sub(r'\s+', ' ', text).strip()
             
         return text
